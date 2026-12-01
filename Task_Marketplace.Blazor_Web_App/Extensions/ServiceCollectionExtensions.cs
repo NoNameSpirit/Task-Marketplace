@@ -1,5 +1,9 @@
 ﻿using Blazor_Web_App.Services;
 using Blazor_Web_App.Services.Culture;
+using Blazor_Web_App.Services.ImportStrategy;
+using Blazor_Web_App.Services.ImportStrategy.Services;
+using Blazor_Web_App.Services.ImportStrategy.Strategies;
+using Blazor_Web_App.Services.ImportStrategy.Validation;
 using Blazor_Web_App.Services.LocalStorage;
 using Blazor_Web_App.Services.Receivers.Auth;
 using Blazor_Web_App.Services.Receivers.Chats;
@@ -61,6 +65,12 @@ public static class ServiceCollectionExtensions
     {
         services.AddScoped<ILocalStorageService, LocalStorageService>()
                 .AddScoped<AuthenticationStateProvider, CustomAuthStateProvider>();
+
+        services.AddScoped<IImportStrategy, XmlImportStrategy>()
+                .AddScoped<IImportStrategy, JsonImportStrategy>()
+                .AddScoped<ImportStrategyFactory>()
+                .AddScoped<IImportService, ImportService>()
+                .AddScoped<IValidator, ImportValidator>();
 
         services.AddLocalization()
                 .AddScoped<ICultureService, CultureService>();
