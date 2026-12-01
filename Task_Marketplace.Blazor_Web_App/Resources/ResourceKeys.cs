@@ -59,6 +59,11 @@ public static class ResourceKeys
     public const string Send = nameof(Send);
     public const string You = nameof(You);
 
+    public const string SelectInputFormat = nameof(SelectInputFormat);
+    public const string SelectInputDefault = nameof(SelectInputDefault);
+    public const string Input = nameof(Input);
+
+    public const string SelectInput = nameof(SelectInput);
     public const string CreateTask = nameof(CreateTask);
     public const string EditTask = nameof(EditTask);
     public const string Title = nameof(Title);

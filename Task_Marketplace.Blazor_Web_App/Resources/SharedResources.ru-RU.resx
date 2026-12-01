@@ -155,6 +155,11 @@
 	<data name="Send" xml:space="preserve"><value>Отправить</value></data>
 	<data name="You" xml:space="preserve"><value>Вы</value></data>
 
+	<data name="SelectInput" xml:space="preserve"><value>Выбор ввода</value></data>
+	<data name="SelectInputFormat" xml:space="preserve"><value>Добавить задачу/задачи используя XML/JSON</value></data>
+	<data name="SelectInputDefault" xml:space="preserve"><value>Добавить задачу используя интерфейс (по умолчанию)</value></data>
+	<data name="Input" xml:space="preserve"><value>Ввод</value></data>
+
 	<data name="CreateTask" xml:space="preserve"><value>Новая задача</value></data>
 	<data name="EditTask" xml:space="preserve"><value>Редактирование задачи</value></data>
 	<data name="Title" xml:space="preserve"><value>Название</value></data>
