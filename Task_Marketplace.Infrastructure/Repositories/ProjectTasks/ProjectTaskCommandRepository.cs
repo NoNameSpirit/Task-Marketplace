@@ -39,4 +39,13 @@ public class ProjectTaskCommandRepository : IProjectTaskCommandRepository
             deletedProjectTask.Delete();
         }
     }
+
+    public async Task AddRangeAsync(
+        IEnumerable<ProjectTask> projectTasks,
+        CancellationToken cancellationToken = default)
+    {
+        await _context.ProjectTasks.AddRangeAsync(
+            projectTasks,
+            cancellationToken);
+    }
 }
