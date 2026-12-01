@@ -1,0 +1,25 @@
+﻿@if (IsVisible)
+{
+    <div class="modal fade show d-block" style="background: rgba(0,0,0,0.5);">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">@Localizer[ResourceKeys.SelectInput]</h5>
+                    <button class="btn-close" @onclick="OnClose"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="d-flex flex-column align-items-start gap-3">
+                        <button class="btn btn-primary" @onclick="OnSelectDefault">
+                            @Localizer[ResourceKeys.SelectInputDefault]
+                        </button>
+
+                        <button class="btn btn-primary" @onclick="OnSelectFormat">
+                            @Localizer[ResourceKeys.SelectInputFormat]
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

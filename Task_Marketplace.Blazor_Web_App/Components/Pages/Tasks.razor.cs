@@ -24,7 +24,9 @@ public partial class Tasks : ComponentBase
     private const int FirstPage = 1;
     private const string LoginUri = "/login";
 
-    private readonly ModalState _createModal = new();
+    private readonly ModalState _selectModal = new();
+    private readonly ModalState _selectFormatModal = new();
+    private readonly ModalState _selectTaskCreateModal = new();
     private readonly ModalState _responsesModal = new();
     private readonly ModalState _chatModal = new();
     private readonly ModalState _rateModal = new();
@@ -201,27 +203,6 @@ public partial class Tasks : ComponentBase
 
         await LoadTasks();
     }
-
-    private void OpenResponsesModal(Guid taskId, string title)
-    {
-        _responsesModal.Open(taskId, title);
-    }
-
-    private void OpenChatModal(Guid taskId)
-    {
-        _chatModal.Open(taskId);
-    }
-
-    private void OpenRateModal(Guid taskId)
-    {
-        _rateModal.Open(taskId);
-    }
-
-    private void ShowCreateModal()
-    {
-        _createModal.Open(Guid.Empty);
-    }
-
     private async Task HandleSearch()
     {
         CurrentPage = FirstPage;
@@ -252,5 +233,19 @@ public partial class Tasks : ComponentBase
         _editModal.Close();
 
         await LoadTasks();
+    }
+
+    private void OpenSelectDefaultModal(Guid taskId)
+    {
+        _selectModal.Close();
+
+        _selectTaskCreateModal.Open(taskId);
+    }
+
+    private void OpenSelectFormatModal(Guid taskId)
+    {
+        _selectModal.Close();
+
+        _selectFormatModal.Open(taskId);
     }
 }

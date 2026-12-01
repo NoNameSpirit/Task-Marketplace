@@ -1,0 +1,70 @@
+﻿@if (IsVisible)
+{
+    <div class="modal fade show d-block" style="background: rgba(0,0,0,0.5);">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">@Localizer[ResourceKeys.CreateTask]</h5>
+                    <button class="btn-close" @onclick="OnClose"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="d-flex gap-2 mb-3">
+                        <input type="radio"
+                               class="btn-check"
+                               name="fmt"
+                               id="r1"
+                               checked
+                               @onchange="() => OnFormatChanged(TaskImportFormat.Json)">
+
+                        <label class="btn btn-outline-primary w-25" for="r1">
+                            JSON
+                        </label>
+
+                        <input type="radio"
+                               class="btn-check"
+                               name="fmt"
+                               id="r2"
+                               @onchange="() => OnFormatChanged(TaskImportFormat.Xml)">
+
+                        <label class="btn btn-outline-primary w-25" for="r2">
+                            XML
+                        </label>
+                    </div>
+
+                    @if (ErrorMessages.Count > 0)
+                    {
+                        <div class="alert alert-danger">
+                            <ul class="mb-0">
+                                @foreach (var error in ErrorMessages)
+                                {
+                                    <li>@error</li>
+                                }
+                            </ul>
+                        </div>
+                    }
+
+                    <div class="mb-3">
+                        <label class="form-label">@Localizer[ResourceKeys.Input]</label>
+                        <textarea class="form-control"
+                                  rows="15"
+                                  @bind="InputText">
+                        </textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" @onclick="OnClose">
+                        @Localizer[ResourceKeys.Cancel]
+                    </button>
+
+                    <button class="btn btn-primary"
+                            @onclick="SubmitTask"
+                            disabled="@IsSubmitting">
+                        @(IsSubmitting ? "..." : Localizer[ResourceKeys.Create].Value)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}

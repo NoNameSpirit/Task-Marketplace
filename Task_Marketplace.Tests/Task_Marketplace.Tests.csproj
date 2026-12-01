@@ -26,6 +26,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Task_Marketplace.Application\Task_Marketplace.Application.csproj" />
+    <ProjectReference Include="..\Task_Marketplace.Blazor_Web_App\Task_Marketplace.Blazor_Web_App.csproj"  
+					  Aliases="BlazorApp"/>
     <ProjectReference Include="..\Task_Marketplace.Domain\Task_Marketplace.Domain.csproj" />
     <ProjectReference Include="..\Task_Marketplace.Infrastructure\Task_Marketplace.Infrastructure.csproj" />
     <ProjectReference Include="..\Task_Marketplace.Shared\Task_Marketplace.Shared.csproj" />
