@@ -47,6 +47,22 @@ public class ProjectTaskService(
         return result;
     }
 
+    public async Task<Result<List<ProjectTaskDto>>> CreateTasksAsync(
+        List<CreateRequest> requests,
+        CancellationToken cancellationToken = default)
+    {
+        await SetAuthHeaderAsync(cancellationToken);
+
+        var response = await _httpClient.PostAsJsonAsync(
+            "import",
+            requests,
+            cancellationToken);
+
+        return await HandleResponseAsync<List<ProjectTaskDto>>(
+            response,
+            cancellationToken);
+    }
+
     public async Task<Result> DeleteTaskAsync(
         Guid id,
         CancellationToken cancellationToken = default)

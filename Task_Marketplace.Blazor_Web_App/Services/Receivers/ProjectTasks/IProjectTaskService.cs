@@ -32,4 +32,6 @@ public interface IProjectTaskService
     Task<Result<PagedResult<ProjectTaskDto>>> SearchTasksAsync(string query, int page = Pagination.FirstPage, int pageSize = Pagination.DefaultPageSize, CancellationToken cancellationToken = default);
 
     Task<Result> UpdateTaskAsync(Guid id, UpdateRequest dto, CancellationToken cancellationToken = default);
+
+    Task<Result<List<ProjectTaskDto>>> CreateTasksAsync(List<CreateRequest> requests, CancellationToken cancellationToken = default);
 }
