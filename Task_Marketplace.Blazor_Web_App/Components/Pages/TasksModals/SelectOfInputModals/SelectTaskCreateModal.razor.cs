@@ -4,9 +4,9 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Localization;
 using Task_Marketplace.Shared.Dtos.Requests.ProjectTasks.Commands;
 
-namespace Blazor_Web_App.Components.Pages.TasksModals;
+namespace Blazor_Web_App.Components.Pages.TasksModals.SelectOfInputModals;
 
-public partial class CreateTaskModal : ComponentBase
+public partial class SelectTaskCreateModal : ComponentBase
 {
     [Inject] public IProjectTaskService ProjectTaskService { get; set; } = null!;
     [Inject] public IStringLocalizer<SharedResources> Localizer { get; set; } = null!;
@@ -46,7 +46,7 @@ public partial class CreateTaskModal : ComponentBase
         if (result.IsSuccess)
         {
             await OnCreated.InvokeAsync();
-            await CloseModal();
+            await OnClose.InvokeAsync();
         }
         else
         {
@@ -54,11 +54,5 @@ public partial class CreateTaskModal : ComponentBase
         }
 
         IsSubmitting = false;
-    }
-
-    private async Task CloseModal()
-    {
-        IsVisible = false;
-        await OnClose.InvokeAsync();
     }
 }

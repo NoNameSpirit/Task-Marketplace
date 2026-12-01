@@ -1,7 +1,8 @@
 ﻿@page "/tasks"
 
 @using Blazor_Web_App.Components.Pages.TasksModals
-@using Blazor_Web_App.Constants
+@using Blazor_Web_App.Components.Pages.TasksModals.SelectOfInputModals
+@using System 
 @using Shared.Enums
 
 <PageTitle>@Localizer[PageTitleTextKey]</PageTitle>
@@ -12,7 +13,7 @@
 
         @if (IsCustomer)
         {
-            <button class="btn btn-primary" @onclick="ShowCreateModal">@Localizer[ResourceKeys.NewTask]</button>
+            <button class="btn btn-primary" @onclick="() => _selectModal.Open(Guid.Empty)">@Localizer[ResourceKeys.NewTask]</button>
         }
     </div>
 
@@ -50,16 +51,16 @@
                                   IsResponded="task.IsRespondedByCurrentUser"
                                   OnDeleted="HandleTaskDeleted"
                                   OnRespond="HandleRespond"
-                                  OnOpenChat="OpenChatModal"
+                                  OnOpenChat="() => _chatModal.Open(task.Id)"
                                   OnOpenAttachments="OpenAttachmentsModal"
-                                  OnMarkDone="OpenRateModal"
+                                  OnMarkDone="() => _rateModal.Open(task.Id)"
                                   OnCancel="HandleCancel"
                                   OnEdit="OpenEditModal" />
 
                         @if (IsCustomer && task.Status == ProjectTaskStatus.Published)
                         {
                             <button class="btn btn-sm btn-outline-primary w-100 mt-2"
-                                    @onclick="() => OpenResponsesModal(task.Id, task.Title)">
+                                    @onclick="() => _responsesModal.Open(task.Id, task.Title)">
                                 @Localizer[ResourceKeys.ViewCandidates]
                             </button>
                         }
@@ -88,10 +89,20 @@
 
 @if (IsCustomer)
 {
-    <CreateTaskModal IsVisible="_createModal.IsOpen"
-                     OnCreated="HandleTaskCreated"
-                     OnClose="_createModal.Close" />
+    <SelectModal IsVisible="_selectModal.IsOpen"
+                 OnCreated="HandleTaskCreated"
+                 OnClose="_selectModal.Close"
+                 OnSelectDefault="() => OpenSelectDefaultModal(Guid.Empty)"
+                 OnSelectFormat="() => OpenSelectFormatModal(Guid.Empty)" />
 }
+
+<SelectFormatModal IsVisible="_selectFormatModal.IsOpen"
+                   OnCreated="HandleTaskCreated"
+                   OnClose="_selectFormatModal.Close" />
+
+<SelectTaskCreateModal IsVisible="_selectTaskCreateModal.IsOpen"
+                       OnCreated="HandleTaskCreated"
+                       OnClose="_selectTaskCreateModal.Close" />
 
 <ResponsesModal IsVisible="_responsesModal.IsOpen"
                 TaskId="_responsesModal.TaskId"
