@@ -28,6 +28,7 @@ using Task_Marketplace.Infrastructure.Constants;
 using Task_Marketplace.Infrastructure.FileStorage;
 using Task_Marketplace.Infrastructure.Services.Hasher;
 using Task_Marketplace.Infrastructure.Services.JwtGenerator;
+using Task_Marketplace.Infrastructure.Specification.Specifications;
 using Task_Marketplace.Infrastructure.Specification.Specifications.Filter;
 using Task_Marketplace.Infrastructure.Specification.Specifications.Search;
 using Task_Marketplace.Infrastructure.Specification.Specifications.Sort;
@@ -159,6 +160,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IFilterStrategy, PriceFilterStrategy>()
                 .AddScoped<IFilterStrategy, StatusFilterStrategy>()
                 .AddScoped<IFilterStrategy, RatingFilterStrategy>()
+                .AddScoped<IFilterStrategy, DateFilterStrategy>()
                 .AddScoped<FilterStrategyApplier>();
 
         services.AddScoped<ISortStrategy, PriceSortStrategy>()
@@ -169,6 +171,8 @@ public static class ServiceCollectionExtensions
         services.AddScoped<ISearchStrategy, TitleSearchStrategy>()
                 .AddScoped<ISearchStrategy, DescriptionSearchStrategy>()
                 .AddScoped<SearchStrategyApplier>();
+
+        services.AddScoped<ProjectTaskSpecification>();
 
         services.AddScoped<IUnitOfWork, UnitOfWork>();
 

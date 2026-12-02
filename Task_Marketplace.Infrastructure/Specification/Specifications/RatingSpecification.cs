@@ -9,6 +9,6 @@ public class RatingSpecification(
 {
     public override Expression<Func<ProjectTask, bool>> ToExpression()
     {
-        return (ProjectTask task) => task.ProjectRating == rating;
+        return (ProjectTask task) => task.ProjectRating >= rating;
     }
 }

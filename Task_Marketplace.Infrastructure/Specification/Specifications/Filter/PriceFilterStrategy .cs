@@ -9,16 +9,15 @@ public class PriceFilterStrategy : IFilterStrategy
         IQueryable<ProjectTask> query,
         SearchTasksQuery searchTerm)
     {
-        if (searchTerm.Price is null)
+        if (searchTerm.Price is null ||
+            (!searchTerm.Price.Min.HasValue && !searchTerm.Price.Max.HasValue))
         {
             return query;
         }
 
-        query = query.Where(new PriceSpecification(
-            searchTerm.Price.Min ?? decimal.MinValue,
-            searchTerm.Price.Max ?? decimal.MaxValue
+        return query.Where(new PriceSpecification(
+            searchTerm.Price.Min,
+            searchTerm.Price.Max
         ).ToExpression());
-
-        return query;
     }
 }

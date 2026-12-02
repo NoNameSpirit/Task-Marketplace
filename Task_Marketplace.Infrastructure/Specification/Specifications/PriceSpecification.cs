@@ -5,11 +5,13 @@ using Task_Marketplace.Infrastructure.Specification.BaseSpecifications;
 namespace Task_Marketplace.Infrastructure.Specification.Specifications;
 
 public class PriceSpecification(
-    decimal min = decimal.MinValue,
-    decimal max = decimal.MaxValue) : Specification<ProjectTask>
+    decimal? min = null,
+    decimal? max = null) : Specification<ProjectTask>
 {
     public override Expression<Func<ProjectTask, bool>> ToExpression()
     {
-        return (ProjectTask task) => task.Price >= min && task.Price < max;
+        return task =>
+            (!min.HasValue || task.Price >= min.Value) &&
+            (!max.HasValue || task.Price <= max.Value);
     }
 }

@@ -4,19 +4,13 @@ using Task_Marketplace.Infrastructure.Specification.BaseSpecifications;
 
 namespace Task_Marketplace.Infrastructure.Specification.Specifications;
 
-public class DateSpecification : Specification<ProjectTask>
+public class DateSpecification(
+    DateTimeOffset? from = null,
+    DateTimeOffset? to = null) : Specification<ProjectTask>
 {
-    private readonly DateTimeOffset _from;
-    private readonly DateTimeOffset _to;
-
-    public DateSpecification(DateTimeOffset? from = null, DateTimeOffset? to = null)
-    {
-        _from = from ?? DateTimeOffset.MinValue;
-        _to = to ?? DateTimeOffset.MaxValue;
-    }
-
     public override Expression<Func<ProjectTask, bool>> ToExpression()
     {
-        return (ProjectTask task) => task.StartsAt >= _from && task.EndsAt <= _to;
+        return task =>
+            (!from.HasValue || task.StartsAt >= from.Value) && (!to.HasValue || task.EndsAt <= to.Value);
     }
 }

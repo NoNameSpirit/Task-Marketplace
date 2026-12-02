@@ -4,7 +4,7 @@ using Task_Marketplace.Infrastructure.Specification.Specifications.Search;
 using Task_Marketplace.Infrastructure.Specification.Specifications.Sort;
 using Task_Marketplace.Shared.Dtos.Requests.ProjectTasks.Specification;
 
-namespace Task_Marketplace.Infrastructure.Specification;
+namespace Task_Marketplace.Infrastructure.Specification.Specifications;
 
 public class ProjectTaskSpecification(
     SearchStrategyApplier searchStrategyApplier,
