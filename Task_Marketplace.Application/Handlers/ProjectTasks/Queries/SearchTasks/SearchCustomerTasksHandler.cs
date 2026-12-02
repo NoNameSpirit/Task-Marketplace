@@ -28,8 +28,6 @@ public class SearchCustomerTasksHandler
         var paged = await _queryRepository.SearchByCustomerIdAsync(
             request.CustomerId,
             request.Query,
-            request.Page,
-            request.PageSize,
             cancellationToken);
 
         var dtos = paged.Collection

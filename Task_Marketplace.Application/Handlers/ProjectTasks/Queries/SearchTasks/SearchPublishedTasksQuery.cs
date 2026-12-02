@@ -1,6 +1,6 @@
-﻿namespace Task_Marketplace.Application.Handlers.ProjectTasks.Queries.SearchTasks;
+﻿using Task_Marketplace.Shared.Dtos.Requests.ProjectTasks.Specification;
+
+namespace Task_Marketplace.Application.Handlers.ProjectTasks.Queries.SearchTasks;
 
 public record SearchPublishedTasksQuery(
-    string Query,
-    int Page,
-    int PageSize) : ISearchTasksQuery;
+    SearchTasksQuery Query) : ISearchTasksQuery;
