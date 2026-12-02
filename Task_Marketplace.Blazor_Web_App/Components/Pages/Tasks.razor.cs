@@ -5,10 +5,12 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.Extensions.Localization;
-using Shared.Dtos.Responses;
+using Shared.Dtos.Requests;
 using Shared.Dtos.Responses.ProjectTasks;
 using Shared.Enums;
 using System.Security.Claims;
+using Task_Marketplace.Shared.Dtos.Requests.ProjectTasks.Specification;
+using Task_Marketplace.Shared.Enums;
 
 namespace Blazor_Web_App.Components.Pages;
 
@@ -43,7 +45,7 @@ public partial class Tasks : ComponentBase
     private bool _initialized;
     private string ErrorMessage = string.Empty;
     private string PageTitleTextKey = ResourceKeys.MyTasks;
-    private string _searchQuery = string.Empty;
+    private SearchTasksQuery? _searchTerm;
     private ProjectTaskDto? _editingTask;
     private ProjectTaskDto? _attachmentsModalTask;
 
@@ -109,29 +111,28 @@ public partial class Tasks : ComponentBase
         IsLoading = true;
         ErrorMessage = string.Empty;
 
-        Result<PagedResult<ProjectTaskDto>> result;
+        var searchQuery = (_searchTerm ?? new SearchTasksQuery(
+            null,
+            TaskField.Title,
+            TaskField.StartsAt,
+            SortDirection.Descending,
+            null,
+            null,
+            null,
+            null,
+            null
+        )) with
+        {
+            Page = new PageDto(CurrentPage, PageSize)
+        };
 
-        if (!string.IsNullOrWhiteSpace(_searchQuery))
-        {
-            result = await ProjectTaskService.SearchTasksAsync(_searchQuery, CurrentPage, PageSize);
-        }
-        else if (IsCustomer)
-        {
-            result = await ProjectTaskService.GetMyTasksAsync(CurrentUserId, CurrentPage, PageSize);
-        }
-        else if (IsExecutor)
-        {
-            result = await ProjectTaskService.GetPublishedTasksAsync(CurrentPage, PageSize);
-        }
-        else
-        {
-            result = await ProjectTaskService.GetPublishedTasksAsync(CurrentPage, PageSize);
-        }
+        var result = await ProjectTaskService.SearchTasksAsync(searchQuery);
 
         if (result.IsSuccess && result.Value is not null)
         {
             ListTasks = result.Value.Collection.ToList();
-            TotalPages = (int)Math.Ceiling((double)result.Value.TotalCount / PageSize);
+            TotalPages = (int)Math.Ceiling(
+                (double)result.Value.TotalCount / PageSize);
 
             if (TotalPages < FirstPage)
             {
@@ -203,18 +204,6 @@ public partial class Tasks : ComponentBase
 
         await LoadTasks();
     }
-    private async Task HandleSearch()
-    {
-        CurrentPage = FirstPage;
-        await LoadTasks();
-    }
-
-    private async Task ClearSearch()
-    {
-        _searchQuery = string.Empty;
-        CurrentPage = FirstPage;
-        await LoadTasks();
-    }
 
     private void OpenEditModal(Guid taskId)
     {
@@ -247,5 +236,13 @@ public partial class Tasks : ComponentBase
         _selectModal.Close();
 
         _selectFormatModal.Open(taskId);
+    }
+
+    private async Task HandleSearch(SearchTasksQuery query)
+    {
+        _searchTerm = query;
+        CurrentPage = FirstPage;
+
+        await LoadTasks();
     }
 }
