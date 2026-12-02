@@ -28,6 +28,9 @@ using Task_Marketplace.Infrastructure.Constants;
 using Task_Marketplace.Infrastructure.FileStorage;
 using Task_Marketplace.Infrastructure.Services.Hasher;
 using Task_Marketplace.Infrastructure.Services.JwtGenerator;
+using Task_Marketplace.Infrastructure.Specification.Specifications.Filter;
+using Task_Marketplace.Infrastructure.Specification.Specifications.Search;
+using Task_Marketplace.Infrastructure.Specification.Specifications.Sort;
 using Web_Api.Extensions.Constants;
 
 namespace Web_Api.Extensions;
@@ -152,6 +155,20 @@ public static class ServiceCollectionExtensions
 
         services.AddScoped<ITaskAttachmentCommandRepository, TaskAttachmentCommandRepository>();
         services.AddScoped<ITaskAttachmentQueryRepository, TaskAttachmentQueryRepository>();
+
+        services.AddScoped<IFilterStrategy, PriceFilterStrategy>()
+                .AddScoped<IFilterStrategy, StatusFilterStrategy>()
+                .AddScoped<IFilterStrategy, RatingFilterStrategy>()
+                .AddScoped<FilterStrategyApplier>();
+
+        services.AddScoped<ISortStrategy, PriceSortStrategy>()
+                .AddScoped<ISortStrategy, StartsAtSortStrategy>()
+                .AddScoped<ISortStrategy, EndsAtSortStrategy>()
+                .AddScoped<SortStrategyApplier>();
+
+        services.AddScoped<ISearchStrategy, TitleSearchStrategy>()
+                .AddScoped<ISearchStrategy, DescriptionSearchStrategy>()
+                .AddScoped<SearchStrategyApplier>();
 
         services.AddScoped<IUnitOfWork, UnitOfWork>();
 
