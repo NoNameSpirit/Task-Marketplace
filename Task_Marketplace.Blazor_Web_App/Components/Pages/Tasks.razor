@@ -17,11 +17,7 @@
         }
     </div>
 
-    <div class="d-flex gap-2 mb-3">
-        <input class="form-control" placeholder="@Localizer[ResourceKeys.SearchPlaceholder]" @bind="_searchQuery" />
-        <button class="btn btn-primary" @onclick="HandleSearch">@Localizer[ResourceKeys.Search]</button>
-        <button class="btn btn-secondary" @onclick="ClearSearch">@Localizer[ResourceKeys.Clear]</button>
-    </div>
+    <TaskSearchFilter OnSearch="HandleSearch" />
 
     @if (IsLoading)
     {

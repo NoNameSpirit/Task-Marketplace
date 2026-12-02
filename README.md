@@ -81,8 +81,8 @@ docker exec -it projecttask-sqlserver /opt/mssql-tools18/bin/sqlcmd -S localhost
 ## Main Scenarios
 
 1. **Registration / login** — `/register`, `/login`. The JWT is stored in `localStorage` and sent as a `Bearer` header.
-2. **Customer** — creates a task (`/tasks`), views responses, assigns an executor, marks the task as done and rates the executor, chats, attaches files. Tasks can also be imported in bulk from JSON or XML.
-3. **Executor** — browses published tasks (`/tasks`), responds, and after assignment — `/my-assigned`, chat, attachments.
+2. **Customer** — creates a task (`/tasks`), searches and filters tasks by title, price, status, date, and project rating, sorts results by price or dates, views responses, assigns an executor, marks the task as done and rates the executor, chats, attaches files. Tasks can also be imported in bulk from JSON or XML.
+3. **Executor** — browses, searches, filters, and sorts published tasks (`/tasks`), responds, and after assignment — `/my-assigned`, chat, attachments.
 4. **Admin** — `/admin/users` (roles, blocking, deletion), `/admin/actions` (activity log).
 
 # Tests

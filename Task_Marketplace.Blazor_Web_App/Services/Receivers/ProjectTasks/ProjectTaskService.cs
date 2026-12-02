@@ -2,6 +2,7 @@
 using Shared.Dtos.Responses;
 using Shared.Dtos.Responses.ProjectTasks;
 using Task_Marketplace.Shared.Dtos.Requests.ProjectTasks.Commands;
+using Task_Marketplace.Shared.Dtos.Requests.ProjectTasks.Specification;
 
 namespace Blazor_Web_App.Services.Receivers.ProjectTasks;
 
@@ -237,15 +238,14 @@ public class ProjectTaskService(
     }
 
     public async Task<Result<PagedResult<ProjectTaskDto>>> SearchTasksAsync(
-        string query,
-        int page = FirstPageNumber,
-        int pageSize = BasePageSize,
+        SearchTasksQuery query,
         CancellationToken cancellationToken = default)
     {
         await SetAuthHeaderAsync(cancellationToken);
 
-        var response = await _httpClient.GetAsync(
-            $"search?query={Uri.EscapeDataString(query)}&page={page}&pageSize={pageSize}",
+        var response = await _httpClient.PostAsJsonAsync(
+            "search",
+            query,
             cancellationToken);
 
         var result = await HandleResponseAsync<PagedResult<ProjectTaskDto>>(

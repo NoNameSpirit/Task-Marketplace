@@ -5,23 +5,23 @@ using Shared.Enums;
 using System.Security.Claims;
 using Task_Marketplace.Application.Handlers.ProjectTasks.Queries.SearchTasks;
 using Task_Marketplace.Application.Interfaces;
-using Task_Marketplace.Shared.Dtos.Requests.ProjectTasks.Queries;
+using Task_Marketplace.Shared.Dtos.Requests.ProjectTasks.Specification;
 
 namespace Web_Api.Controllers.Projects;
 
 public class SearchEndpoint
     (IMediator _mediatr, ICurrentUser _currentUser)
-    : BaseEndpoint<SearchRequest, PagedResult<ProjectTaskDto>>
+    : BaseEndpoint<SearchTasksQuery, PagedResult<ProjectTaskDto>>
 {
     public override void Configure()
     {
-        Get("search");
+        Post("search");
         Group<ProjectTaskGroup>();
         Claims(ClaimTypes.NameIdentifier);
     }
 
     public override async Task HandleAsync(
-        SearchRequest request,
+        SearchTasksQuery request,
         CancellationToken cancellationToken = default)
     {
         var isCustomer = _currentUser.IsInRole(nameof(UserRole.Customer));
@@ -29,9 +29,7 @@ public class SearchEndpoint
         var searchQuery = SearchTasksQueryFactory.Create(
             _currentUser,
             isCustomer,
-            request.Query,
-            request.Page,
-            request.PageSize);
+            request);
 
         var result = await _mediatr.Send(searchQuery, cancellationToken);
 

@@ -31,8 +31,6 @@ public class SearchPublishedTasksHandler
     {
         var paged = await _queryRepository.SearchPublishedAsync(
             request.Query,
-            request.Page,
-            request.PageSize,
             cancellationToken);
 
         var dtos = paged.Collection

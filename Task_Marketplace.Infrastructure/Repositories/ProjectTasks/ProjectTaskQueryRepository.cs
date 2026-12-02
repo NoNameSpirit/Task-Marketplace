@@ -5,16 +5,22 @@ using Shared.Dtos.Responses;
 using Shared.Dtos.Responses.ProjectTasks;
 using Shared.Enums;
 using Task_Marketplace.Application.Interfaces.Repositories.ProjectTasks;
+using Task_Marketplace.Infrastructure.Specification.Specifications;
+using Task_Marketplace.Shared.Dtos.Requests.ProjectTasks.Specification;
 
 namespace Infrastructure.Repositories.ProjectTasks;
 
 public class ProjectTaskQueryRepository : IProjectTaskQueryRepository
 {
     private readonly AppDbContext _context;
+    private readonly ProjectTaskSpecification _specification;
 
-    public ProjectTaskQueryRepository(AppDbContext context)
+    public ProjectTaskQueryRepository(
+        AppDbContext context,
+        ProjectTaskSpecification specification)
     {
         _context = context;
+        _specification = specification;
     }
 
     public async Task<ProjectTask?> GetByIdAsync(
@@ -176,26 +182,27 @@ public class ProjectTaskQueryRepository : IProjectTaskQueryRepository
         return ratings;
     }
     public async Task<PagedResult<ProjectTask>> SearchPublishedAsync(
-        string query,
-        int page,
-        int pageSize,
+        SearchTasksQuery searchQuery,
         CancellationToken cancellationToken = default)
     {
-        var search = _context.ProjectTasks
+        var page = searchQuery.Page?.Page ?? 1;
+        var pageSize = searchQuery.Page?.PageSize ?? 10;
+
+        var query = _context.ProjectTasks
             .AsNoTracking()
             .Include(t => t.Responses)
-            .Where(t => t.Status == ProjectTaskStatus.Published
-                     && t.Title.Contains(query))
-            .OrderByDescending(t => t.StartsAt);
+            .Where(t => t.Status == ProjectTaskStatus.Published);
 
-        var totalCount = await search.CountAsync(cancellationToken);
+        query = _specification.Apply(query, searchQuery);
+
+        var totalCount = await query.CountAsync(cancellationToken);
 
         if (totalCount == CurrencyConstants.ZeroElements)
         {
             return PagedResult<ProjectTask>.Empty(page, pageSize);
         }
 
-        var items = await search
+        var items = await query
             .Skip((page - CurrencyConstants.OffsetPage) * pageSize)
             .Take(pageSize)
             .ToListAsync(cancellationToken);
@@ -205,25 +212,25 @@ public class ProjectTaskQueryRepository : IProjectTaskQueryRepository
 
     public async Task<PagedResult<ProjectTask>> SearchByCustomerIdAsync(
         Guid customerId,
-        string query,
-        int page,
-        int pageSize,
+        SearchTasksQuery searchQuery,
         CancellationToken cancellationToken = default)
     {
-        var search = _context.ProjectTasks
+        var page = searchQuery.Page?.Page ?? 1;
+        var pageSize = searchQuery.Page?.PageSize ?? 10;
+
+        var query = _context.ProjectTasks
             .AsNoTracking()
-            .Where(t => t.CustomerId == customerId
-                     && t.Title.Contains(query))
-            .OrderByDescending(t => t.StartsAt);
+            .Where(t => t.CustomerId == customerId);
 
-        var totalCount = await search.CountAsync(cancellationToken);
+        query = _specification.Apply(query, searchQuery);
 
+        var totalCount = await query.CountAsync(cancellationToken);
         if (totalCount == CurrencyConstants.ZeroElements)
         {
             return PagedResult<ProjectTask>.Empty(page, pageSize);
         }
 
-        var items = await search
+        var items = await query
             .Skip((page - CurrencyConstants.OffsetPage) * pageSize)
             .Take(pageSize)
             .ToListAsync(cancellationToken);
