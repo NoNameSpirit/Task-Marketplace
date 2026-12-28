@@ -19,13 +19,14 @@ Task marketplace: customers publish tasks, executors respond, get assigned, chat
 
 ```text
 Task Marketplace/
-├── Task_Marketplace.Domain/ 			# Entities, enums, consts, repo interfaces
-├── Task_Marketplace.Application/ 		# Use Cases (MediatR), mapping, services (hasher, JWT, files)
-├── Task_Marketplace.Infrastructure/ 	# EF Core, DbContext, repos, migrations
-├── Task_Marketplace.Shared/ 			# Request/response DTOs, Result<T>, PagedResult<T>, enums
-├── Task_Marketplace.Web_Api/ 			# REST API, controllers, JWT-auth, Swagger
-├── Task_Marketplace.Blazor_Web_App/ 	# UI-client (Interactive Server), serivce-senders
-└── Task Marketplace.Tests/ 			# Tests (xUnit, NSubstitute, FluentAssertions)
+├── MainService/
+│   ├── Task_Marketplace.Domain/ 			# Entities, enums, consts, repo interfaces
+│   ├── Task_Marketplace.Application/ 		# Use Cases (MediatR), mapping, services (hasher, JWT, files)
+│   ├── Task_Marketplace.Infrastructure/ 	# EF Core, DbContext, repos, migrations
+│   ├── Task_Marketplace.Web_Api/ 			# REST API, controllers, JWT-auth, Swagger
+│   └── Task_Marketplace.Blazor_Web_App/ 	# UI-client (Interactive Server), serivce-senders
+├── Task_Marketplace.Shared/ 				# Request/response DTOs, Result<T>, PagedResult<T>, enums
+└── Task_Marketplace.Tests/ 				# Tests (xUnit, NSubstitute, FluentAssertions)
 ```
 
 # Start up:
